@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Event Management</title>
+    <style>
+        /* Reset and Base Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at center, #d02036 0%, #b01b2e 50%, #85101f 100%);
+            background-color: #B01B2E;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Main Card Container */
+        .home-container {
+            position: relative;
+            max-width: 1100px;
+            width: 100%;
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 70px 48px 60px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Decorative Corner Branches (from sketch) */
+        .corner-decor {
+            position: absolute;
+            top: -4px;
+            width: 130px;
+            height: 130px;
+            color: #004225; /* British Racing Green */
+            opacity: 0.22;
+            pointer-events: none;
+        }
+
+        .corner-left {
+            left: -4px;
+        }
+
+        .corner-right {
+            right: -4px;
+            transform: scaleX(-1);
+        }
+
+        /* Top Navigation / Logout */
+        .top-bar {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            z-index: 2;
+        }
+
+        .btn-logout {
+            display: inline-block;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #B01B2E;
+            text-decoration: none;
+            border: 2px solid #B01B2E;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #B01B2E;
+            color: #ffffff;
+        }
+
+        /* Greeting Headline (strictly 69px on desktop) */
+        h1 {
+            font-size: 69px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #004225; /* British Racing Green */
+            margin-bottom: 36px;
+            letter-spacing: -1.5px;
+            z-index: 1;
+        }
+
+        h1 span {
+            color: #B01B2E;
+        }
+
+        /* Search Bar (from sketch) */
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            margin-bottom: 54px;
+            z-index: 1;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 26px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            color: #004225;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 28px 20px 68px;
+            font-size: 22px;
+            font-family: inherit;
+            color: #004225;
+            background-color: #ffffff;
+            border: 2.5px solid #004225;
+            border-radius: 50px;
+            outline: none;
+            box-shadow: 0 8px 24px rgba(0, 66, 37, 0.1);
+            transition: all 0.25s ease;
+        }
+
+        .search-input::placeholder {
+            color: #004225;
+            opacity: 0.55;
+        }
+
+        .search-input:focus {
+            border-color: #B01B2E;
+            box-shadow: 0 10px 28px rgba(176, 27, 46, 0.18);
+        }
+
+        /* Category Icons Row (5 items from sketch) */
+        .categories-grid {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 28px;
+            flex-wrap: wrap;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            width: 165px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+
+        .category-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .icon-circle {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            border: 2.5px solid #004225;
+            background-color: rgba(0, 66, 37, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #004225;
+            transition: all 0.25s ease;
+        }
+
+        .category-item:hover .icon-circle {
+            background-color: #004225;
+            color: #ffffff;
+            box-shadow: 0 10px 22px rgba(0, 66, 37, 0.25);
+        }
+
+        .icon-circle svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        /* Subtext / Category Label (strictly 32px scaled cleanly inside card or matching hierarchy) */
+        .category-label {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #004225; /* British Racing Green */
+        }
+
+        /* Optional tagline matching 32px spec */
+        .tagline {
+            font-size: 32px;
+            line-height: 1.4;
+            color: #004225;
+            opacity: 0.9;
+            margin-top: 48px;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 52px;
+            }
+            .tagline {
+                font-size: 26px;
+            }
+            .home-container {
+                padding: 70px 30px 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+                letter-spacing: -1px;
+                margin-bottom: 28px;
+            }
+            .search-input {
+                font-size: 17px;
+                padding: 16px 20px 16px 56px;
+            }
+            .search-icon {
+                left: 20px;
+                width: 22px;
+                height: 22px;
+            }
+            .categories-grid {
+                gap: 20px;
+            }
+            .category-item {
+                width: 130px;
+            }
+            .icon-circle {
+                width: 70px;
+                height: 70px;
+            }
+            .category-label {
+                font-size: 16px;
+            }
+            .tagline {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 32px;
+            }
+            .home-container {
+                padding: 64px 18px 40px;
+            }
+            .categories-grid {
+                gap: 16px;
+            }
+            .category-item {
+                width: 110px;
+            }
+            .tagline {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="home-container">
+        <!-- Decorative Corner Branches -->
+        <svg class="corner-decor corner-left" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M0 10 Q45 35 75 90" />
+            <path d="M18 22 L12 40" />
+            <path d="M28 30 L46 22" />
+            <path d="M40 44 L24 58" />
+            <path d="M52 56 L70 46" />
+            <path d="M62 72 L46 84" />
+            <circle cx="75" cy="94" r="6" />
+        </svg>
+
+        <svg class="corner-decor corner-right" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M0 10 Q45 35 75 90" />
+            <path d="M18 22 L12 40" />
+            <path d="M28 30 L46 22" />
+            <path d="M40 44 L24 58" />
+            <path d="M52 56 L70 46" />
+            <path d="M62 72 L46 84" />
+            <circle cx="75" cy="94" r="6" />
+        </svg>
+
+        <!-- Back to Landing / Log Out -->
+        <div class="top-bar">
+            <a href="index.html" class="btn-logout">Log Out</a>
+        </div>
+
+        <!-- Greeting Headline -->
+        <h1>Hello <span>@username</span>!</h1>
+
+        <!-- Search Bar -->
+        <form class="search-wrapper" action="#" method="GET">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+                type="text"
+                class="search-input"
+                name="q"
+                placeholder="Searching for Photography, event decorating..."
+                aria-label="Search event services"
+            >
+        </form>
+
+        <!-- 5 Category Shortcuts from Sketch -->
+        <section class="categories-grid" aria-label="Event Categories">
+            <!-- 1. Photography -->
+            <a href="#photography" class="category-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                </div>
+                <span class="category-label">Photography</span>
+            </a>
+
+            <!-- 2. Light Decorating -->
+            <a href="#light-decorating" class="category-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                        <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+                    </svg>
+                </div>
+                <span class="category-label">Light Decorating</span>
+            </a>
+
+            <!-- 3. Shamiana -->
+            <a href="#shamiana" class="category-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 10L12 3l10 7"></path>
+                        <path d="M4 10v11"></path>
+                        <path d="M20 10v11"></path>
+                        <path d="M2 21h20"></path>
+                        <path d="M8 10v4"></path>
+                        <path d="M16 10v4"></path>
+                    </svg>
+                </div>
+                <span class="category-label">Shamiana</span>
+            </a>
+
+            <!-- 4. Birthday Decorating -->
+            <a href="#birthday-decorating" class="category-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
+                        <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
+                        <path d="M2 21h20"></path>
+                        <path d="M12 7v4"></path>
+                        <path d="M12 3v1"></path>
+                    </svg>
+                </div>
+                <span class="category-label">Birthday Decorating</span>
+            </a>
+
+            <!-- 5. Puberty Decorating -->
+            <a href="#puberty-decorating" class="category-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"></path>
+                    </svg>
+                </div>
+                <span class="category-label">Puberty Decorating</span>
+            </a>
+        </section>
+
+        <p class="tagline">Choose a category or search to book your event professionals.</p>
+    </main>
+
+</body>
+</html>
